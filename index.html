@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotpot Heaven</title>
+
+  <style>
+    * {
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: #140b07;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 10px 50px;
+      position: fixed;
+      top: 0; left: 0;
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center;
+      background: rgba(20, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      animation: slideDown 0.9s ease forwards;
+      border-bottom: 1px solid rgba(255, 200, 0, 0.25);
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .logo-group {
+  display: flex;
+  gap: 10px;        /* space between logos */
+  align-items: center;
+}
+
+.logo {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 10px #ffcc33;
+}
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #ffdd88;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      transition: 0.35s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+      border: 2px groove #ffcc33;
+      background: #b32121;
+      box-shadow: 0 0 12px #ff0000;
+      transform: scale(1.08);
+    }
+    
+    #musicBtn {
+  background: #ffcc33;
+  color: #000;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  position: absolute;
+  left: 20px;
+  top: 70px;
+}
+
+#musicBtn:hover {
+  background: #ffaa00;
+  transform: scale(1.05);
+}
+
+.big-box {
+   width: 90%;                  
+  background: url('b5.jpg') no-repeat center center;
+  background-size: cover;       
+  background-blend-mode: overlay; 
+  background-color: #26110c;   
+  margin: 100px auto;           
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;           
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  border: 2px solid rgba(255, 200, 0, 0.3);
+  transition: 0.4s ease;
+}
+
+.big-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #ffcc33;
+}
+
+.big-box img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 15px rgba(255, 180, 0, 0.5);
+  margin-bottom: 20px;
+}
+
+.big-box h2 {
+  font-size: 30px;
+  color: #ffcc33;
+  margin-bottom: 10px;
+}
+
+.big-box p {
+  font-size: 18px;
+  color: #fff;
+}
+
+    /* INTRO BOX */
+    .box {
+      display: flex;
+      width: 100%;
+      height: 250px;
+      background-color: #ffbb33;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      margin-top: 60px;
+    }
+    
+    .box img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-right:30px;
+    }
+
+    .box .text {
+      flex: 1;
+    }
+    .box .text h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #fff;
+    }
+    .box .text p {
+      font-size: 18px;
+      color: #fff;
+    }
+    .info-box {
+  background: #26110c;
+  color: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  margin: 40px 50px;            
+  border: 1px solid rgba(255, 200, 0, 0.3);
+  transition: 0.3s;
+}
+.info-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #ffcc33;
+}
+.info-box h2 {
+  color: #ffcc33;
+  margin-bottom: 10px;
+}
+.noblue {
+  color: rgb(255, 255, 255);      
+  text-decoration: none;  
+}
+
+.noblue:hover {
+  color: rgb(227, 197, 6);           
+  text-decoration: none;
+}
+    section {
+      padding: 100px 50px 50px;
+    }
+
+    .menu-title {
+      text-align: center;
+      font-size: 40px;
+      margin-bottom: 45px;
+      color: #ffcc33;
+      text-shadow: 0 0 10px #b81c1c;
+    }
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .menu-card {
+      background: #26110c;
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.35s;
+      opacity: 0;
+      transform: translateY(30px);
+      border: 2px solid rgba(255, 200, 0, 0.25);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 50%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .menu-card:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 20px #ff4d4d;
+      border-color: #ffcc33;
+    }
+
+    .show {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+      transition: 0.7s ease;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      background: rgba(255, 200, 0, 0.25);
+      color: #aaa;
+      font-size: 14px;
+      border-color: #ffcc33;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo-group">
+    <img src="edu.png" alt="Hotpot Logo" class="logo">
+    <img src="MCF.png" alt="Hotpot Logo" class="logo">
+    <img src="ict.jpg" alt="Hotpot Logo" class="logo">
+    <img src="T5.png" alt="Hotpot Logo" class="logo">
+  </div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#B">Biography</a></li>
+      <li><a href="#Ms">My story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#Ti">Time Management</a></li>
+      <li><a href="#h">Hardware and Software</a></li>
+      <li><a href="#m">မှီငြမ်းကိုးကားချက်များ</a></li>
+      <li><a href="#T">Thank letter</a></li>
+    </ul>
+  </nav>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<button id="musicBtn">▶ Play Music</button>
+
+<br><br><br>
+<div class="big-box">
+  <img src="flag.jpg" alt="Hotpot Bowl">
+  <h2>ပြည်ထောင်စုသမ္မတမြန်မာနိုင်ငံတော်</h2>
+  <p>ရန်ကုန်တိုင်းဒေသကြီ:ပညာရေးဝန်ကြီးဌာန</p>
+<p>ပညာရေးဖြင့်ခေတ်မီတိုးတက်သော နိုင်ငံတော်ကြီးတည်ဆောက်အံ့</p>
+</div>
+<div class="info-box" >
+  <h2>ရန်ကုန်တိုင်းဒေသကြီး
+အမှတ် (၅) အခြေခံပညာအထက်တန်းကျောင်း ၊ ဗိုလ်တထောင်မြို့နယ်</h2>
+
+
+  <p>(အလယ်တန်းအဆင့်)</p></div>
+  <div class="box">
+    <img src="https://yujinizakaya.com.sg/wp-content/uploads/2025/04/japanese-hot-pot-soup-base-recipe-1745385862.jpg" alt="Hotpot Image">
+    <div class="text">
+      <h3>Purpose of the project</h3>
+      <p>-Know about foods and drinks<br>
+        -Know differently about city life style and village life style.<br>
+        -Know how to do ICT project and knowing well about it<br>
+        -Get useful knowledge<br>
+        -Know how to create website with Html,Css and Javascript<br>
+        -Know which item have which component<br>
+        -To know knowledge from the textbook</p>
+    </div>
+ 
+  <div class="info-box" >
+  <h2>OUR VISION</h2>
+
+  <p>To create and education system that can generate
+a learning society capable of facing the challenges
+of the knowledge</p>
+</div>
+  </div><br><br>
+  
+<div class="info-box" id="B">
+  <h2>Grade-6 English</h2>
+  <p><strong>Unit 6</strong>  - <i>Lesson 1 Let's eat out! + Lesson 2 Do you eat heathy food</i></p>
+</div>
+ 
+  <div class="box">
+    <img src="yati.png" alt="Hotpot Image">
+    <div class="text">
+      <h3 >Biography</h3>
+     <p>Name: Yati Phoo Pwint Aung</p>
+    <p>School Entrance Record :0410</p>
+    <p>Birthday: 13th February 2013</p>
+    <p>Grade: 6</p>
+    </div></div><br id="Ms">
+    <div class="info-box" id="hotpot-trip" >
+  <h2>Hotpot Eating Trip</h2>
+  <p>
+    Last Sunday, I went to a hotpot restaurant with my family. My father, mother, sister,
+    brother, and I travelled there by car for a one-day food trip. When we arrived, we
+    selected our ingredients and enjoyed cooking hotpot together throughout the afternoon.
+    Afterward, we stayed at a nearby hotel called <strong>Golden</strong>. The meals at the
+    hotel were very delicious, especially the dinner buffet. We didn’t have breakfast and
+    lunch at the hotel; instead, we ate outside. I had fried prawns and fried noodles,
+    which were very tasty. My parents ate fried rice and fried fish, while my brother and
+    sister enjoyed fried chicken and soup. The next morning, we packed our things and
+    happily went back home.
+  </p>
+</div>
+<br>
+<video width="100%" height="500" controls>
+  <source src="video.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+<section id="menu">
+    <h3 class="menu-title">🔥Hotpot Menu 🔥</h3>
+    <div class="menu-container">
+      
+      <div class="menu-card anim">
+        <a href="beef.html" class="noblue"><img src="beef.jpg">
+        <h4>Thinly Sliced Beef</h4>
+       </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="cp.html" class="noblue"><img src="cp.jpg">
+        <h4>Chicken Pieces</h4>
+     </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="sh.html" class="noblue"><img src="sh.jpg">
+        <h4>Shrimp (Prawns)</h4>
+       </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="fb.html" class="noblue"><img src="fb.jpg">
+        <h4>Fish Balls</h4>
+       </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="tf.html" class="noblue"><img src="tf.jpg">
+        <h4>Tofu (Fried or Soft)</h4>
+     </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="cc.html" class="noblue"><img src="cc.jpg">
+        <h4>Chinese Cabbage</h4>
+        </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="Watercress or Spinach.html" class="noblue"><img src="wa.jpg">
+        <h4>Watercress or Spinach</h4>
+        </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="Mushrooms.html" class="noblue"><img src="mas.jpg">
+        <h4> Mushrooms (Oyster or Straw)</h4>
+        </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="Ricenoodle.html" class="noblue"><img src="rn.jpg">
+        <h4>Rice Noodles</h4>
+        </a>
+      </div>
+       <div class="menu-card anim">
+        <a href="gc.html" class="noblue"><img src="gc.jpg">
+        <h4>Garlic–Chili–Lime Dipping Sauce</h4>
+       </a>
+      </div>
+       <div class="menu-card anim" id="Ti">
+        <a href="quiz.html" class="noblue"><img src="qt.png">
+        <h4>Quiz Time!</h4>
+        <p>How many score you will get?</p>
+       </a>
+      </div>
+       
+    </div>
+  </section>
+
+       <div class="info-box">
+    <h2 >Time management</h2>
+         
+        <p>First Week: Learn about coding , self study, serch advices.</p>
+        <p>Second Week:Download the applications i need and serch how to use on Youtube</p>
+        <p>Use Visual Studio Code and learning from A.I</p>
+        <p>Finish the project in a week before the end of the month </p>
+       </div>
+
+<div class="info-box" id="hs">
+  <h2>Hardware & Software</h2>
+  <p>
+    This project was developed using an ASUS VivoBook X1500EA laptop as the main hardware platform,
+    providing stable performance for coding, testing, and research.  
+    The software stack included Google Chrome for online resources and testing,
+    Visual Studio Code (VS Code) as the primary development environment,
+    and Scratch for designing logic flow and interactive components.  
+    Together, these tools formed a reliable environment to build, debug, and refine the project efficiently.
+  </p>
+</div>
+
+
+ <!-- Include Font Awesome CDN in your <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!-- Info Box -->
+<div class="info-box">
+    <h3 id="m">မှီငြမ်းကိုးကားချက်များ</h3>
+    <p><i class="fab fa-google" style="color:#4285F4; margin-right:8px;"></i>Google</p>
+    <p><i class="fas fa-robot" style="color:#FF6B6B; margin-right:8px;"></i>Chat GPT A.I</p>
+    <p><i class="fas fa-brain" style="color:#6C5B7B; margin-right:8px;"></i>Gemini A.I</p>
+    <p><i class="fab fa-youtube" style="color:#FF0000; margin-right:8px;"></i>Youtube</p>
+    <p><i class="fas fa-atom" style="color:#00BFFF; margin-right:8px;"></i>scratch.mit.edu</p>                            
+</div>
+
+<div class="info-box" id="T">
+  <h2>Thank Letter</h2>
+  <p>Special thanks to the Department of Basic Education, Yangon
+Divisional Education Office, Myanmar Computer Federation, the teachers who evaluated the project, the principal of No. (5) Basic Education High School Botahtaung School, the english teachers Tr.Daw Aye Soe and Tr.Daw Zin Nwe Su  who provided advice and information, the accountable  teacher Tr. Nan Wint Thuzar  who guided this project, the parents who supported the project with their hearts and minds, and all those who deserve our gratitude.</p>
+</div>
+  <footer>
+    @No (5) Basic Education High School Botahtaung ၊ Best wishes ၊ 2025
+    <h5>Made by Yati Phoo Pwint Aung</h5>
+  </footer>
+  <script>
+    const elements = document.querySelectorAll(".menu-card");
+    const revealOnScroll = () => {
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect().top;
+        if (rect < window.innerHeight - 80) el.classList.add("show");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+     const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  let isPlaying = false;
+
+  btn.addEventListener("click", () => {
+    if (!isPlaying) {
+      music.play();
+      btn.textContent = "⏸ Pause Music";
+      isPlaying = true;
+    } else {
+      music.pause();
+      btn.textContent = "▶ Play Music";
+      isPlaying = false;
+    }
+  });
+  </script>
+</body>
+</html>
